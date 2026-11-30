@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/equipo", label: "Equipo", icon: "M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-7 9v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1zm14-9a3 3 0 1 0-2.2-5A5.9 5.9 0 0 1 17 8a6 6 0 0 1-.7 2.8A3 3 0 0 0 19 12zm1 2h-1.2a7.9 7.9 0 0 1 2.2 5.4V21h3v-1a5 5 0 0 0-4-6z" },
   { href: "/admin/marketing", label: "Marketing", icon: "M3 17l6-6 4 4 8-8v6h2V3h-10v2h6l-6 6-4-4-8 8z" },
   { href: "/admin/blog", label: "Blog", icon: "M4 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z" },
+  { href: "/admin/solicitudes", label: "Cambios y mejoras", icon: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" },
   { href: "/admin/claude", label: "Conectar Claude", icon: "M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" },
   { href: "/admin/ajustes", label: "Ajustes", icon: "M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 16.5 12 3.5 3.5 0 0 1 13 15.5z" },
 ];

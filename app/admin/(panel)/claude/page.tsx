@@ -22,6 +22,9 @@ export default async function ClaudePage() {
           <div><b>Clientes</b><p className="muted">«Agrega a María Soto de Constructora Sur, llegó por LinkedIn.»</p></div>
           <div><b>Blog</b><p className="muted">«Escribe un borrador sobre cómo empezar a invertir con poco capital.»</p></div>
           <div><b>Seguimiento</b><p className="muted">«¿Qué clientes llevan más de una semana en conversación?»</p></div>
+          <div><b>Cambios al sitio</b><p className="muted">«Pídele a Angel que cambie el precio de la mentoría en la web.»</p></div>
+          <div><b>Viajes y equipo</b><p className="muted">«¿Qué cuentas de viaje vencen este mes?»</p></div>
+          <div><b>Estado de pedidos</b><p className="muted">«¿En qué van mis solicitudes de cambios?»</p></div>
         </div>
       </section>
     </div>

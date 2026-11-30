@@ -107,6 +107,50 @@ export const TOOLS = [
     inputSchema: S({ desde: str("Fecha inicial AAAA-MM-DD"), hasta: str("Fecha final AAAA-MM-DD") }),
     annotations: { readOnlyHint: true },
   },
+  {
+    name: "ver_viajes",
+    title: "Ver cuentas de viaje y comisiones",
+    description: "Lista las cuentas del portal de viajes de Angela (titular, estado, vencimiento) y sus comisiones. Útil para ver qué cuentas vencen pronto o cuánto ha recibido en comisiones.",
+    inputSchema: S({}),
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "ver_equipo",
+    title: "Ver equipo",
+    description: "Lista a las personas del equipo de Angela con su estado (prospecto, en formación, activo, inactivo) y la fecha de su próximo seguimiento.",
+    inputSchema: S({}),
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "guardar_integrante_equipo",
+    title: "Crear o actualizar integrante del equipo",
+    description: "Agrega una persona al equipo (sin id) o actualiza una existente (con id de ver_equipo). Solo cambia los campos enviados.",
+    inputSchema: S({
+      id: str("ID para actualizar; omítelo para crear"),
+      nombre: str("Nombre"), telefono: str("WhatsApp con código de país"), correo: str("Correo"), ciudad: str("Ciudad"),
+      estado: str("Estado", { enum: ["prospecto", "en formación", "activo", "inactivo"] }),
+      proximo_seguimiento: str("Fecha AAAA-MM-DD"),
+      notas: str("Notas; reemplazan las anteriores"),
+    }),
+  },
+  {
+    name: "solicitar_cambio_sitio",
+    title: "Pedir un cambio o mejora del sitio",
+    description: "Envía a Angel (quien administra el sitio y el panel) una solicitud de cambio, arreglo o mejora para angelapesce.com o el panel. Úsalo cuando Angela pida modificar textos, fotos, secciones, diseño, precios o funciones. Describe el cambio con detalle: dónde, qué hay hoy y qué debe quedar. No modifica el sitio directamente.",
+    inputSchema: S({
+      titulo: str("Resumen corto del cambio, ej. 'Cambiar foto de portada'"),
+      descripcion: str("Detalle completo: sección o página, qué hay hoy, qué debe quedar, textos exactos si los hay"),
+      seccion: str("Dónde: portada, sobre mí, asesorías, viajes, equipo, blog, panel, otro"),
+      prioridad: str("Urgencia", { enum: ["baja", "normal", "alta"] }),
+    }, ["titulo", "descripcion"]),
+  },
+  {
+    name: "ver_solicitudes",
+    title: "Ver solicitudes de cambios",
+    description: "Lista las solicitudes de cambios del sitio que Angela ha enviado, con su estado (nueva, en revisión, en progreso, hecha, descartada) y la respuesta de Angel.",
+    inputSchema: S({}),
+    annotations: { readOnlyHint: true },
+  },
 ];
 
 async function call(name: string, a: Json, token: string): Promise<string> {
@@ -215,6 +259,27 @@ async function call(name: string, a: Json, token: string): Promise<string> {
         nota: cal.note ?? undefined,
       }, null, 2);
     }
+    case "ver_viajes":
+      return JSON.stringify(await rpc<Json>("mcp_list_travel", { p_token: token }), null, 2);
+    case "ver_equipo":
+      return JSON.stringify(await rpc<Json>("mcp_list_team", { p_token: token }), null, 2);
+    case "guardar_integrante_equipo": {
+      const r = await rpc<Json>("mcp_upsert_team", {
+        p_token: token, p_id: a.id ?? null, p_name: a.nombre ?? null, p_phone: a.telefono ?? null, p_email: a.correo ?? null,
+        p_city: a.ciudad ?? null, p_status: a.estado ?? null, p_next_followup: a.proximo_seguimiento ?? null, p_notes: a.notas ?? null,
+      });
+      return JSON.stringify({ ok: true, integrante: r }, null, 2);
+    }
+    case "solicitar_cambio_sitio": {
+      const r = await rpc<Json>("mcp_create_request", {
+        p_token: token, p_title: a.titulo, p_description: a.descripcion, p_area: a.seccion ?? null, p_priority: a.prioridad ?? "normal",
+      });
+      return JSON.stringify({ ok: true, solicitud: r.title, estado: r.status, nota: "Angel recibirá la solicitud y la verá en su revisión. Puedes seguir su estado con ver_solicitudes o en el panel → Solicitudes." }, null, 2);
+    }
+    case "ver_solicitudes": {
+      const r = await rpc<Json[]>("mcp_list_requests", { p_token: token });
+      return JSON.stringify(r, null, 2);
+    }
     default:
       throw new Error(`Herramienta desconocida: ${name}`);
   }
@@ -222,7 +287,7 @@ async function call(name: string, a: Json, token: string): Promise<string> {
 
 const INSTRUCTIONS =
   "Eres el asistente del panel de Angela Pesce, trader y asesora de inversiones en Chile. Responde en español de Chile, tono profesional y cercano. " +
-  "Usa ver_agenda o resumen_panel antes de marcar reuniones. Para informes usa 'informe'. Los artículos se guardan como borrador; nunca prometas rentabilidades.";
+  "Usa ver_agenda o resumen_panel antes de marcar reuniones. Para informes usa 'informe'. Los artículos se guardan como borrador; nunca prometas rentabilidades. Si Angela quiere cambiar algo del sitio web o del panel, usa solicitar_cambio_sitio con una descripción detallada.";
 
 type Rpc = { jsonrpc: "2.0"; id?: string | number | null; method: string; params?: Json };
 

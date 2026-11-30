@@ -22,10 +22,11 @@ Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, stor
 - Servidor MCP: `lib/mcp.ts`, expuesto en `/api/mcp/<token>` (o `/api/mcp` con `Authorization: Bearer <token>`). Cada herramienta llama funciones `mcp_*` de Postgres que validan el token (solo se guarda su hash en `api_tokens`).
 - Esquema del panel: `supabase/panel.sql` (ejecutar después de `schema.sql`).
 - Viajes y Equipo: páginas `app/admin/(panel)/viajes` (cuentas del portal de viajes y comisiones) y `app/admin/(panel)/equipo` (integrantes y seguimientos); tablas en `supabase/negocio.sql`. En la landing, secciones `#viajes` y `#equipo`: sin cifras de ingresos y con aviso de resultados.
+- Cambios y mejoras: Angela pide cambios desde el panel (`/admin/solicitudes`) o desde su Claude (herramienta MCP `solicitar_cambio_sitio`); quedan en la tabla `change_requests`. Al implementarlos, actualizar `status` y `response` de cada solicitud.
 - Marketing: página `app/admin/(panel)/marketing`, tabla `track_events` (`supabase/marketing.sql`). El ID del Pixel de Meta se guarda en `settings.meta_pixel_id` y se inyecta en `app/layout.tsx`; `components/Tracker.tsx` envía un Lead por cada clic a WhatsApp (`/api/track`). La API de conversiones se activa con la variable de entorno `META_CAPI_TOKEN` en Vercel (opcional: `META_TEST_EVENT_CODE`).
 
 ## Reglas
 - No prometer rentabilidades ni resultados. Mantener el aviso de riesgo en el footer y en los artículos.
 - No inventar testimonios, certificaciones ni cifras sobre Angela.
 - Correr `npm run build` antes de hacer push: `main` se despliega solo en Vercel.
-- Los cambios de base de datos van en `supabase/*.sql` (orden: schema, panel, marketing, grants, negocio). Este proyecto NO otorga permisos de API automáticamente: toda tabla nueva necesita su `grant` en `supabase/grants.sql`. Deben poder ejecutarse más de una vez (`if not exists`, `drop policy if exists`).
+- Los cambios de base de datos van en `supabase/*.sql` (orden: schema, panel, marketing, grants, negocio, solicitudes). Este proyecto NO otorga permisos de API automáticamente: toda tabla nueva necesita su `grant` en `supabase/grants.sql`. Deben poder ejecutarse más de una vez (`if not exists`, `drop policy if exists`).
