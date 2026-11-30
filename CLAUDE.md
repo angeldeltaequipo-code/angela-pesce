@@ -27,4 +27,4 @@ Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, stor
 - No prometer rentabilidades ni resultados. Mantener el aviso de riesgo en el footer y en los artículos.
 - No inventar testimonios, certificaciones ni cifras sobre Angela.
 - Correr `npm run build` antes de hacer push: `main` se despliega solo en Vercel.
-- Los cambios de base de datos van en `supabase/schema.sql` y deben poder ejecutarse más de una vez (`if not exists`, `drop policy if exists`).
+- Los cambios de base de datos van en `supabase/*.sql` (orden: schema, panel, marketing, grants). Este proyecto NO otorga permisos de API automáticamente: toda tabla nueva necesita su `grant` en `supabase/grants.sql`. Deben y deben poder ejecutarse más de una vez (`if not exists`, `drop policy if exists`).
