@@ -8,7 +8,7 @@ type Ev = { id: string; created_at: string; event: string; button: string | null
 const BTN: Record<string, string> = {
   general: "Menú: Agendar por WhatsApp", asesoria: "Portada: Agenda tu asesoría", graficos: "Sección gráficos", sesion: "Sesión inicial",
   mentoria: "Mentoría 1:1", empresa: "Empresas y equipos", llamada: "Cierre: Agendar llamada", consulta: "Botón flotante",
-  video: "Sección video", blog: "Blog", web: "Otro enlace", agenda: "Pasos",
+  video: "Sección video", viajes: "Viajes", equipo: "Únete a mi equipo", blog: "Blog", web: "Otro enlace", agenda: "Pasos",
 };
 const SRC: Record<string, string> = { facebook: "Facebook", instagram: "Instagram", google: "Google", linkedin: "LinkedIn", directo: "Directo" };
 const clp = (n: number, c = "CLP") => new Intl.NumberFormat("es-CL", { style: "currency", currency: c, maximumFractionDigits: 0 }).format(n);

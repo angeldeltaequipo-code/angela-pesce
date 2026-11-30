@@ -7,7 +7,7 @@ import { site } from "@/lib/config";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Análisis, estrategia y educación financiera por Angela Pesce, trader con más de 5 años en los mercados.",
+  description: "Análisis, estrategia y educación financiera por Angela Pesce, trader con más de 5 años en negocios digitales.",
 };
 
 const CATS = ["Primeros pasos", "Trading", "Gestión de riesgo", "Psicología", "Finanzas personales", "Análisis semanal"];
@@ -35,7 +35,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
             <p className="lead-b">Análisis, estrategia y educación financiera para decidir con criterio.</p>
             <div className="author">
               <img src="/img/hero.jpg" alt="" />
-              <span><b>Angela Pesce</b><small>Trader · más de 5 años en los mercados</small></span>
+              <span><b>Angela Pesce</b><small>Trader · +5 años en negocios digitales</small></span>
             </div>
           </div>
         </section>
