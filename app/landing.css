@@ -170,3 +170,18 @@ input,select{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-ra
 @media(max-width:960px){.nav ul{display:none}.hero{grid-template-areas:"a" "c" "b"}.hero p.lead{margin-top:0}.hero,.about,.faq,.close .wrap{grid-template-columns:minmax(0,1fr)}.svc,.steps{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.float{left:12px}.cover{max-width:520px}}
 @media(max-width:600px){.hero{gap:32px}.hero .cover{order:2}.hero .copy-b{order:3}.facts{grid-template-columns:minmax(0,1fr);gap:14px}.vals{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* sizing to keep photos sharp + a bit of life */
+.cover{max-width:500px;width:100%;justify-self:end}
+.about>.ph{max-width:520px;width:100%;justify-self:center}
+.cover .ph img{animation:kb 18s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.float{animation:bob 5s ease-in-out infinite}
+.chip{animation:bob 6s ease-in-out -2s infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.gal .ph img,.about>.ph img{transition:transform .6s ease}
+.gal .ph:hover img,.about>.ph:hover img{transform:scale(1.05)}
+.card,.step{transition:transform .25s,box-shadow .25s}
+.card:hover,.step:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(40,10,25,.4)}
+@media(max-width:960px){.cover{justify-self:center}}
+@media(prefers-reduced-motion:reduce){.cover .ph img,.float,.chip{animation:none}}
