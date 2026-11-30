@@ -1,37 +1,39 @@
 
 {
 /* ====== CONFIGURACIÓN: reemplazar estos dos valores ====== */
-const CONFIG = window.__ANGELA_CONFIG || { whatsapp: "56900000000", calendar: "https://calendar.app.google/REEMPLAZAR" };
+const CONFIG = window.__ANGELA_CONFIG || { whatsapp: "56967440739", calendar: "https://calendar.app.google/REEMPLAZAR" };
 /* ========================================================= */
 const $ = s => document.querySelector(s);
 $("#yr").textContent = new Date().getFullYear();
-$("#wa-txt").textContent = "+" + CONFIG.whatsapp;
+$("#wa-txt").textContent = "+" + CONFIG.whatsapp.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/, "$1 $2 $3 $4");
 
 document.querySelectorAll(".ph img").forEach(im => {
   const miss = () => { im.parentElement.classList.add("miss"); im.remove(); };
   if (im.complete && !im.naturalWidth) miss(); else im.addEventListener("error", miss);
 });
 
-const dlg = $("#book"), name = $("#f-name"), plan = $("#f-plan"), goal = $("#f-goal");
-const update = () => {
-  const n = name.value.trim();
-  const msg = `Hola Angela! ${n ? "Soy " + n + ". " : ""}Me interesa: ${plan.value}. Mi objetivo: ${goal.value.toLowerCase()}. Quiero agendar una llamada.\n\nHorarios: ${CONFIG.calendar}`;
-  $("#go-wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
-  $("#go-cal").href = CONFIG.calendar;
+const MSG = {
+  general: "Hola Angela 👋 Vi tu sitio web y me gustaría agendar una llamada contigo.",
+  asesoria: "Hola Angela 👋 Vi tu sitio web y quiero agendar una asesoría. ¿Qué horarios tienes disponibles?",
+  graficos: "Hola Angela 👋 Vi en tu web la sección de análisis de gráficos y quiero aprender a leer el mercado contigo.",
+  sesion: "Hola Angela 👋 Me interesa la Sesión inicial (45 min). ¿Cuándo podríamos agendarla?",
+  mentoria: "Hola Angela 👋 Me interesa la Mentoría 1:1 de 4 semanas. ¿Me cuentas cómo funciona y el valor?",
+  empresa: "Hola Angela 👋 Te escribo por un taller o charla de educación financiera para mi empresa/equipo. ¿Podemos coordinar una reunión?",
+  agenda: "Hola Angela 👋 Quiero agendar mi primera llamada contigo.",
+  llamada: "Hola Angela 👋 Vi tu sitio web y quiero dar el primer paso. ¿Agendamos una llamada?",
+  consulta: "Hola Angela 👋 Vi tu sitio web y tengo una consulta."
 };
-[name, plan, goal].forEach(el => el.addEventListener("input", update));
-document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", () => {
-  const v = b.dataset.book;
-  if ([...plan.options].some(o => o.value === v)) plan.value = v;
-  update();
-  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-  name.focus();
-}));
-$("#dlg-x").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-$("#f").addEventListener("submit", e => e.preventDefault());
-$("#go-wa").addEventListener("click", () => setTimeout(() => dlg.close(), 300));
-update();
+const waLink = key => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(MSG[key] || MSG.general);
+/* every booking button becomes a direct WhatsApp link with its own message */
+document.querySelectorAll("[data-book]").forEach(b => {
+  const a = document.createElement("a");
+  for (const at of b.attributes) if (at.name !== "type") a.setAttribute(at.name, at.value);
+  a.innerHTML = b.innerHTML;
+  a.href = waLink(b.dataset.book);
+  a.target = "_blank";
+  a.rel = "noopener";
+  b.replaceWith(a);
+});
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let seed = 11;

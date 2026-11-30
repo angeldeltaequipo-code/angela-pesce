@@ -11,7 +11,7 @@ export function SiteHeader() {
           <li><Link href="/#asesorias">Asesorías</Link></li>
           <li><Link href="/blog">Blog</Link></li>
         </ul>
-        <Link className="btn" href="/#asesorias">Agendar llamada</Link>
+        <a className="btn" target="_blank" rel="noopener" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola Angela 👋 Vi tu blog y me gustaría agendar una llamada contigo.")}`}>Agendar llamada</a>
       </div>
     </header>
   );

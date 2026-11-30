@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import { site } from "@/lib/config";
 import { getPostBySlug, renderMarkdown, fmtDate, readingTime } from "@/lib/posts";
 
 export const revalidate = 60;
@@ -39,8 +40,8 @@ export default async function PostPage({ params }: Props) {
           <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
           <div className="cta-box">
             <h3>¿Quieres aprender esto con acompañamiento?</h3>
-            <p className="muted">Agenda una sesión 1:1 y armamos tu plan.</p>
-            <Link className="btn" href="/#asesorias">Agendar llamada</Link>
+            <p className="muted">Escríbeme y agendamos una sesión para armar tu plan.</p>
+            <a className="btn" target="_blank" rel="noopener" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola Angela 👋 Leí tu artículo "${post.title}" y me gustaría agendar una asesoría.`)}`}>Hablar por WhatsApp</a>
           </div>
         </div>
       </main>

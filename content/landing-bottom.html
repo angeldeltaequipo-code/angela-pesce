@@ -17,7 +17,7 @@
         <h2>Tu primera conversación sobre inversiones empieza aquí.</h2>
         <p>Cuéntame tu objetivo y encontremos el mejor punto de partida para ti.</p>
       </div>
-      <button class="btn" data-book="Sesión inicial">Agendar llamada</button>
+      <button class="btn" data-book="llamada">Agendar llamada</button>
     </div>
   </section>
 </main>
@@ -32,36 +32,9 @@
   </div>
 </footer>
 
-<button class="fab" data-book="Consulta" aria-label="Escribir por WhatsApp">
+<button class="fab" data-book="consulta" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
 </button>
 
-<dialog id="book" aria-labelledby="dlg-title">
-  <div class="dh">
-    <div class="ph"><img src="/img/hero.jpg" alt=""><div class="ini">AP</div></div>
-    <div><h3 id="dlg-title">Agenda tu llamada</h3><p>Te llevo a WhatsApp con tu mensaje listo.</p></div>
-    <button class="x" id="dlg-x" aria-label="Cerrar">×</button>
-  </div>
-  <form id="f" novalidate>
-    <label for="f-name">Tu nombre<input id="f-name" autocomplete="given-name" placeholder="Camila"></label>
-    <label for="f-plan">Me interesa
-      <select id="f-plan"><option>Sesión inicial</option><option>Mentoría 1:1</option><option>Empresas y equipos</option><option>Consulta</option></select>
-    </label>
-    <label for="f-goal">Mi objetivo
-      <select id="f-goal">
-        <option>Empezar desde cero</option>
-        <option>Asesoría para mi empresa</option>
-        <option>Aprender a hacer trading</option>
-        <option>Invertir mis ahorros a largo plazo</option>
-        <option>Ordenar mi plan de inversión</option>
-      </select>
-    </label>
-    <div class="da">
-      <a class="btn" id="go-wa" href="#" target="_blank" rel="noopener">Continuar en WhatsApp</a>
-      <a class="out" id="go-cal" href="#" target="_blank" rel="noopener">Ver horarios disponibles</a>
-    </div>
-    <p class="hint">Tu mensaje incluye el enlace para elegir día y hora en su calendario.</p>
-  </form>
-</dialog>
 
 
