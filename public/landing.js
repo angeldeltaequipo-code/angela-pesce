@@ -76,7 +76,7 @@ const E = 46, atr = 3.4, entry = S[E].c, stop = entry - 1.5 * atr, tgt = entry +
 const T = {
   trend: ["Tendencia alcista", "Una tendencia alcista se reconoce por mínimos cada vez más altos. Aprenderás a trazarla y a operar a favor de ella en lugar de adivinar giros."],
   levels: ["Zonas clave", "El soporte es donde el precio suele frenar su caída y la resistencia donde le cuesta subir. Marcar estas zonas te ayuda a elegir mejores puntos de entrada."],
-  risk: ["Riesgo 1 : beneficio 2", "Antes de entrar defines dónde sales si te equivocas (stop loss) y dónde tomas ganancias. Así cada operación arriesga poco frente a lo que puede ganar."]
+  risk: ["Plan de salida", "Antes de entrar defines dónde sales si te equivocas (stop loss) y dónde tomas ganancias. Así cada operación tiene un plan y no depende de las emociones."]
 };
 let mode = "trend";
 const ls = $("#lesson");
