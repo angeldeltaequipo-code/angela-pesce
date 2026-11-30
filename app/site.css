@@ -92,3 +92,9 @@
 .danger{min-height:44px;border-radius:12px;border:1.5px solid #e7a3b6;background:transparent;color:#c0264f;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 14px}
 button:disabled{opacity:.6;cursor:default}
 @media(max-width:900px){.feature,.editor{grid-template-columns:minmax(0,1fr)}.ed-side{position:static}}
+
+.or{display:flex;align-items:center;gap:12px;width:100%;color:var(--mute);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.login-form{display:grid;gap:10px;width:100%;padding:0}
+.login-form input{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.login-form .btn{width:100%}

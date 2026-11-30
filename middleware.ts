@@ -1,10 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SUPABASE_URL, SUPABASE_KEY, ADMIN_EMAILS } from "@/lib/supabase/env";
 
 export async function middleware(req: NextRequest) {
   let res = NextResponse.next({ request: req });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return res;
+  const url = SUPABASE_URL, key = SUPABASE_KEY;
 
   const sb = createServerClient(url, key, {
     cookies: {
@@ -18,7 +18,7 @@ export async function middleware(req: NextRequest) {
   });
   const { data } = await sb.auth.getUser();
   const isLogin = req.nextUrl.pathname.startsWith("/admin/login");
-  const admins = (process.env.ADMIN_EMAILS || "").toLowerCase().split(",").map((e) => e.trim()).filter(Boolean);
+  const admins = ADMIN_EMAILS;
   const isAdmin = !!data.user?.email && admins.includes(data.user.email.toLowerCase());
 
   if (data.user && !isAdmin) {

@@ -8,7 +8,7 @@ create table if not exists public.admins (
   email text primary key
 );
 -- CAMBIAR por el correo de Google de Angela (y el tuyo si quieres acceso)
-insert into public.admins (email) values ('angela@gmail.com') on conflict do nothing;
+insert into public.admins (email) values ('apescegodoy@gmail.com') on conflict do nothing;
 
 create or replace function public.is_admin()
 returns boolean language sql stable security definer set search_path = public as $$
@@ -74,6 +74,6 @@ values (
   'Cómo empezar a invertir si nunca lo has hecho',
   'Los tres pasos que recomiendo antes de poner tu primer peso en el mercado.',
   'Primeros pasos',
-  E'Invertir no parte en el mercado: parte en tu orden personal.\n\n## 1. Ordena tus finanzas\n\nAntes de invertir, ten claro cuánto ganas, cuánto gastas y arma un fondo de emergencia.\n\n## 2. Aprende con una cuenta de práctica\n\nLas cuentas demo te permiten equivocarte sin perder dinero.\n\n## 3. Define cuánto estás dispuesta a arriesgar\n\nUna regla común es no arriesgar más del 1% de tu capital por operación.\n\n> Primero protege tu capital. Las ganancias vienen después.',
+  E'Invertir no parte en el mercado: parte en tu orden personal.\n\n## 1. Ordena tus finanzas\n\nAntes de invertir, ten claro cuánto ganas, cuánto gastas y arma un fondo de emergencia.\n\n## 2. Aprende con una cuenta de práctica\n\nLas cuentas demo te permiten equivocarte sin perder dinero.\n\n## 3. Define cuánto puedes arriesgar\n\nUna regla común es no arriesgar más del 1% de tu capital por operación.\n\n> Primero protege tu capital. Las ganancias vienen después.',
   false
 ) on conflict (slug) do nothing;

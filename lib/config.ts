@@ -10,6 +10,4 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/angela-pesce-41a603309/",
 };
 
-export const supabaseReady = Boolean(
-  process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-);
+export const supabaseReady = true;

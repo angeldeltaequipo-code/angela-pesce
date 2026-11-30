@@ -10,6 +10,17 @@ const errors: Record<string, string> = {
 export default function Login({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = use(searchParams);
   const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const [pass, setPass] = useState("");
+
+  const signInPass = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setMsg("");
+    const { error } = await supabaseBrowser().auth.signInWithPassword({ email: email.trim(), password: pass });
+    if (error) { setMsg("Correo o clave incorrectos."); setBusy(false); return; }
+    window.location.href = "/admin";
+  };
   const [msg, setMsg] = useState(error ? errors[error] ?? "Error al iniciar sesión." : "");
 
   const signIn = async () => {
@@ -37,6 +48,12 @@ export default function Login({ searchParams }: { searchParams: Promise<{ error?
           </svg>
           {busy ? "Conectando…" : "Continuar con Google"}
         </button>
+        <div className="or"><span>o con tu correo</span></div>
+        <form className="login-form" onSubmit={signInPass}>
+          <input type="email" required autoComplete="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Correo" />
+          <input type="password" required autoComplete="current-password" placeholder="Clave" value={pass} onChange={(e) => setPass(e.target.value)} aria-label="Clave" />
+          <button className="btn" type="submit" disabled={busy}>Entrar</button>
+        </form>
         {msg && <p className="err" role="alert">{msg}</p>}
         <a href="/" className="back">← Volver al sitio</a>
       </div>
