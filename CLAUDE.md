@@ -21,6 +21,7 @@ Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, stor
 - La agenda se lee del enlace iCal privado de Google Calendar guardado en la tabla `settings` (`ics_url`); el lector está en `lib/ics.ts`.
 - Servidor MCP: `lib/mcp.ts`, expuesto en `/api/mcp/<token>` (o `/api/mcp` con `Authorization: Bearer <token>`). Cada herramienta llama funciones `mcp_*` de Postgres que validan el token (solo se guarda su hash en `api_tokens`).
 - Esquema del panel: `supabase/panel.sql` (ejecutar después de `schema.sql`).
+- Marketing: página `app/admin/(panel)/marketing`, tabla `track_events` (`supabase/marketing.sql`). El ID del Pixel de Meta se guarda en `settings.meta_pixel_id` y se inyecta en `app/layout.tsx`; `components/Tracker.tsx` envía un Lead por cada clic a WhatsApp (`/api/track`). La API de conversiones se activa con la variable de entorno `META_CAPI_TOKEN` en Vercel (opcional: `META_TEST_EVENT_CODE`).
 
 ## Reglas
 - No prometer rentabilidades ni resultados. Mantener el aviso de riesgo en el footer y en los artículos.
