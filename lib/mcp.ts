@@ -134,6 +134,13 @@ export const TOOLS = [
     }),
   },
   {
+    name: "ver_whatsapp",
+    title: "Ver chats de WhatsApp",
+    description: "Lista los chats recientes de WhatsApp de Angela (sincronizados con su WhatsApp Business): nombre, último mensaje, mensajes sin leer y estado del cliente. Úsalo para saber a quién responder o hacer seguimiento.",
+    inputSchema: S({}),
+    annotations: { readOnlyHint: true },
+  },
+  {
     name: "solicitar_cambio_sitio",
     title: "Pedir un cambio o mejora del sitio",
     description: "Envía a Angel (quien administra el sitio y el panel) una solicitud de cambio, arreglo o mejora para angelapesce.com o el panel. Úsalo cuando Angela pida modificar textos, fotos, secciones, diseño, precios o funciones. Describe el cambio con detalle: dónde, qué hay hoy y qué debe quedar. No modifica el sitio directamente.",
@@ -270,6 +277,8 @@ async function call(name: string, a: Json, token: string): Promise<string> {
       });
       return JSON.stringify({ ok: true, integrante: r }, null, 2);
     }
+    case "ver_whatsapp":
+      return JSON.stringify(await rpc<Json>("mcp_wa_recent", { p_token: token }), null, 2);
     case "solicitar_cambio_sitio": {
       const r = await rpc<Json>("mcp_create_request", {
         p_token: token, p_title: a.titulo, p_description: a.descripcion, p_area: a.seccion ?? null, p_priority: a.prioridad ?? "normal",
