@@ -1,7 +1,7 @@
 
 {
 /* ====== CONFIGURACIÓN: reemplazar estos dos valores ====== */
-const CONFIG = window.__ANGELA_CONFIG || { whatsapp: "56967440739", calendar: "https://calendar.app.google/REEMPLAZAR" };
+const CONFIG = window.__ANGELA_CONFIG || { whatsapp: "56967440739", calendar: "" };
 /* ========================================================= */
 const $ = s => document.querySelector(s);
 $("#yr").textContent = new Date().getFullYear();
