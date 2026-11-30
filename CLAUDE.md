@@ -15,6 +15,13 @@ Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, stor
 - **Categorías del blog:** constante `CATS` en `components/PostEditor.tsx`.
 - **Acceso al panel:** `ADMIN_EMAILS` (en Vercel) más la tabla `admins` de Supabase. El correo tiene que estar en los dos.
 
+## Panel (/admin) y conector MCP
+- Páginas del panel en `app/admin/(panel)/`: resumen, agenda (checklist de reuniones), clientes, blog, conectar Claude y ajustes. El login está en `app/admin/login`.
+- Fondo animado de universo: `components/Universe.tsx`.
+- La agenda se lee del enlace iCal privado de Google Calendar guardado en la tabla `settings` (`ics_url`); el lector está en `lib/ics.ts`.
+- Servidor MCP: `lib/mcp.ts`, expuesto en `/api/mcp/<token>` (o `/api/mcp` con `Authorization: Bearer <token>`). Cada herramienta llama funciones `mcp_*` de Postgres que validan el token (solo se guarda su hash en `api_tokens`).
+- Esquema del panel: `supabase/panel.sql` (ejecutar después de `schema.sql`).
+
 ## Reglas
 - No prometer rentabilidades ni resultados. Mantener el aviso de riesgo en el footer y en los artículos.
 - No inventar testimonios, certificaciones ni cifras sobre Angela.

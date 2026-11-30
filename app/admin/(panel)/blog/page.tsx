@@ -1,26 +1,21 @@
 import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase/server";
-import AdminBar from "@/components/AdminBar";
 import { fmtDate, type Post } from "@/lib/posts";
 
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Panel", robots: { index: false } };
 
-export default async function Admin() {
+export default async function BlogAdmin() {
   const sb = await supabaseServer();
   if (!sb) return <main className="wrap admin"><p>Falta configurar Supabase (ver README).</p></main>;
-  const { data: { user } } = await sb.auth.getUser();
   const { data } = await sb.from("posts").select("*").order("updated_at", { ascending: false });
   const posts = (data ?? []) as Post[];
   const pub = posts.filter((p) => p.published).length;
 
   return (
     <>
-      <AdminBar email={user?.email} />
-      <main className="wrap admin">
+      <div className="dash">
         <div className="head">
           <div>
-            <h1>Hola, Angela</h1>
+            <h1>Blog</h1>
             <p className="muted">{posts.length} artículos · {pub} publicados · {posts.length - pub} borradores</p>
           </div>
           <Link className="btn" href="/admin/editor/nuevo">+ Nuevo artículo</Link>
@@ -48,7 +43,7 @@ export default async function Admin() {
             </table>
           </div>
         )}
-      </main>
+      </div>
     </>
   );
 }

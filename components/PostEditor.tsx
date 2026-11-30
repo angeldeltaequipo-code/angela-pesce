@@ -82,13 +82,13 @@ export default function PostEditor({ post }: { post: Post | null }) {
     const { error } = await sb.from("posts").delete().eq("id", post.id);
     if (error) { setBusy(false); return setMsg({ t: "err", m: error.message }); }
     await fetch("/api/revalidate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: post.slug }) }).catch(() => {});
-    router.replace("/admin");
+    router.replace("/admin/blog");
   };
 
   const words = content.trim() ? content.trim().split(/\s+/).length : 0;
 
   return (
-    <main className="wrap editor">
+    <main className="editor">
       <div className="ed-main">
         <input className="ed-title" placeholder="Título del artículo" value={title}
           onChange={(e) => { setTitle(e.target.value); if (!slugTouched) setSlug(slugify(e.target.value)); }} />
