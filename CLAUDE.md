@@ -1,0 +1,21 @@
+# Web de Angela Pesce: guía para Claude Code
+
+Sitio de marca personal de Angela Pesce, trader chilena que asesora a mujeres en inversión. Todo el contenido va en español de Chile, tuteando a la lectora, con un tono cercano y profesional.
+
+## Stack
+Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, storage `blog`) en Vercel.
+
+## Dónde se cambia cada cosa
+- **WhatsApp y enlace de agenda:** variables de entorno de Vercel `NEXT_PUBLIC_WHATSAPP` y `NEXT_PUBLIC_CALENDAR_URL` (en local, `.env.local`). Nunca dejarlas escritas en el código.
+- **Textos de la landing:** `content/landing-top.html` (desde el header hasta las asesorías e Instagram) y `content/landing-bottom.html` (preguntas frecuentes, CTA final, footer y ventana de reserva). Son fragmentos HTML, no JSX.
+- **Interacciones de la landing** (ventana de reserva, cinta de mercados, gráficos): `public/landing.js`. Toma su configuración de `window.__ANGELA_CONFIG`, que inyecta `app/page.tsx`.
+- **Estilos:** `app/landing.css` (variables de diseño y landing) y `app/site.css` (blog y panel).
+- **Fotos:** `public/img/`: `hero.jpg` en 4:5, `about.jpg` en 1:1, y `g1.jpg` a `g4.jpg` en 4:5 (galería de Instagram).
+- **Categorías del blog:** constante `CATS` en `components/PostEditor.tsx`.
+- **Acceso al panel:** `ADMIN_EMAILS` (en Vercel) más la tabla `admins` de Supabase. El correo tiene que estar en los dos.
+
+## Reglas
+- No prometer rentabilidades ni resultados. Mantener el aviso de riesgo en el footer y en los artículos.
+- No inventar testimonios, certificaciones ni cifras sobre Angela.
+- Correr `npm run build` antes de hacer push: `main` se despliega solo en Vercel.
+- Los cambios de base de datos van en `supabase/schema.sql` y deben poder ejecutarse más de una vez (`if not exists`, `drop policy if exists`).
