@@ -39,7 +39,7 @@ export default async function PostPage({ params }: Props) {
           <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
           <div className="cta-box">
             <h3>¿Quieres aprender esto con acompañamiento?</h3>
-            <p className="muted">Agenda una sesión 1:1 y armamos juntas tu plan.</p>
+            <p className="muted">Agenda una sesión 1:1 y armamos tu plan.</p>
             <Link className="btn" href="/#asesorias">Agendar llamada</Link>
           </div>
         </div>

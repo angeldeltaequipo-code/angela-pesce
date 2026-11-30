@@ -6,7 +6,7 @@ import { getPublishedPosts, fmtDate, readingTime } from "@/lib/posts";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Artículos de trading, inversión y finanzas personales para mujeres, por Angela Pesce.",
+  description: "Artículos de trading, inversión y finanzas, por Angela Pesce.",
 };
 
 export default async function Blog() {

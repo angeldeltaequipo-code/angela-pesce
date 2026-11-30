@@ -1,6 +1,6 @@
 # Web de Angela Pesce: guía para Claude Code
 
-Sitio de marca personal de Angela Pesce, trader chilena que asesora a mujeres en inversión. Todo el contenido va en español de Chile, tuteando a la lectora, con un tono cercano y profesional.
+Sitio de marca personal de Angela Pesce, trader chilena que asesora en trading e inversión a personas, emprendedores y empresas. Todo el contenido va en español de Chile, tuteando, con un tono profesional y cercano, sin enfocarse en un solo género.
 
 ## Stack
 Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, storage `blog`) en Vercel.

@@ -1,6 +1,6 @@
 # Angela Pesce · sitio web
 
-Landing, blog y panel de administración de Angela Pesce (asesorías de trading e inversión para mujeres).
+Landing, blog y panel de administración de Angela Pesce (asesoría en trading e inversión para personas y empresas).
 
 - **Frontend:** Next.js 15 (App Router), desplegado en Vercel
 - **Backend:** Supabase (base de datos Postgres, login con Google, almacenamiento de imágenes)
