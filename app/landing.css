@@ -222,3 +222,8 @@ input,select{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-ra
 /* one look on every device: the dark theme */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 .btn,.num,.howto b,.play{color:#100c0e}
+
+/* light variant used by /claro */
+.light-theme{color-scheme:light;background:var(--bg);color:var(--ink);min-height:100vh}
+.light-theme .btn,.light-theme .num,.light-theme .howto b,.light-theme .play{color:#fff}
+.light-theme .close .btn{color:#141014}
