@@ -21,7 +21,8 @@ const MSG = {
   empresa: "Hola Angela 👋 Te escribo por un taller o charla de educación financiera para mi empresa/equipo. ¿Podemos coordinar una reunión?",
   agenda: "Hola Angela 👋 Quiero agendar mi primera llamada contigo.",
   llamada: "Hola Angela 👋 Vi tu sitio web y quiero dar el primer paso. ¿Agendamos una llamada?",
-  consulta: "Hola Angela 👋 Vi tu sitio web y tengo una consulta."
+  consulta: "Hola Angela 👋 Vi tu sitio web y tengo una consulta.",
+  video: "Hola Angela 👋 Vi tu presentación en tu sitio web y me gustaría conversar contigo."
 };
 const waLink = key => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(MSG[key] || MSG.general);
 /* every booking button becomes a direct WhatsApp link with its own message */
@@ -125,4 +126,15 @@ const setMode = m => {
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.t)));
 const lro = new ResizeObserver(drawLesson); lro.observe(ls);
 setMode("trend");
+
+/* YouTube: lightweight cover; on the real site it plays inline, elsewhere it opens YouTube */
+document.querySelectorAll(".video img").forEach(im => im.addEventListener("error", () => im.remove()));
+if (window.__ANGELA_CONFIG) document.querySelectorAll(".video[data-yt]").forEach(v => v.addEventListener("click", e => {
+  e.preventDefault();
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?start=${v.dataset.start || 0}&autoplay=1&rel=0`;
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.title = "Presentación de Angela Pesce";
+  v.replaceChildren(f);
+}));
 }
