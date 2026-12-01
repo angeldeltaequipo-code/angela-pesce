@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { site } from "@/lib/config";
 
 export type Contact = { wa_id: string; name: string | null; client_id: string | null; last_message_at: string | null; last_inbound_at: string | null; last_preview: string | null; unread: number; bot_state: string | null; bot_paused: boolean; path: string | null };
 type Msg = { id: string; wa_message_id: string | null; direction: string; via: string; body: string | null; status: string | null; created_at: string; media_url: string | null };
@@ -17,7 +18,7 @@ const when = (d: string | null) => {
 const fmtPhone = (w: string) => "+" + w.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/, "$1 $2 $3 $4");
 const ticks: Record<string, string> = { sent: "✓", delivered: "✓✓", read: "✓✓", failed: "!" };
 
-export default function WhatsAppInbox({ initial }: { initial: Contact[] }) {
+export default function WhatsAppInbox({ initial, calendarUrl }: { initial: Contact[]; calendarUrl?: string | null }) {
   const sb = useMemo(() => supabaseBrowser(), []);
   const [contacts, setContacts] = useState(initial);
   const [sel, setSel] = useState<string | null>(initial[0]?.wa_id ?? null);
@@ -124,6 +125,10 @@ export default function WhatsAppInbox({ initial }: { initial: Contact[] }) {
             </div>
             <form className="wa-compose" onSubmit={send}>
               {!windowOpen && <p className="warnline small">Pasaron más de 24 h desde su último mensaje: responde desde tu teléfono (WhatsApp solo permite plantillas aprobadas por la API).</p>}
+              <div className="quick">
+                {calendarUrl && <button type="button" className="chip-q" onClick={() => setText((t) => `${t ? t + "\n\n" : ""}Agenda aquí tu llamada conmigo por Meet: ${calendarUrl}`)}>📅 Link de agenda</button>}
+                <button type="button" className="chip-q" onClick={() => setText((t) => `${t ? t + "\n\n" : ""}Aquí puedes ver la plataforma y registrarte con mi enlace: ${site.jifu}`)}>✈️ Mi tienda JIFU</button>
+              </div>
               <div className="row-a">
                 <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Escribe un mensaje…" aria-label="Mensaje"
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); (e.currentTarget.form as HTMLFormElement).requestSubmit(); } }} />

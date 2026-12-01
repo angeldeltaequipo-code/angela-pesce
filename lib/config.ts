@@ -7,6 +7,7 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "56967440739",
   calendar: process.env.NEXT_PUBLIC_CALENDAR_URL || "https://calendar.app.google/REEMPLAZAR",
   instagram: "https://www.instagram.com/angelapesceg/",
+  jifu: "https://shop.jifu.com/angelapesce",
   linkedin: "https://www.linkedin.com/in/angela-pesce-41a603309/",
 };
 

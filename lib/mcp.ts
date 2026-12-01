@@ -109,22 +109,22 @@ export const TOOLS = [
   },
   {
     name: "ver_viajes",
-    title: "Ver cuentas de viaje y comisiones",
-    description: "Lista las cuentas del portal de viajes de Angela (titular, estado, vencimiento) y sus comisiones. Útil para ver qué cuentas vencen pronto o cuánto ha recibido en comisiones.",
+    title: "Ver accesos de JIFU Viajes y comisiones",
+    description: "Lista los accesos al portal JIFU Viajes de Angela (titular, estado, vencimiento) y sus comisiones. Útil para ver qué cuentas vencen pronto o cuánto ha recibido en comisiones.",
     inputSchema: S({}),
     annotations: { readOnlyHint: true },
   },
   {
     name: "ver_equipo",
-    title: "Ver equipo",
-    description: "Lista a las personas del equipo de Angela con su estado (prospecto, en formación, activo, inactivo) y la fecha de su próximo seguimiento.",
+    title: "Ver comunidad JIFU",
+    description: "Lista a las personas de la comunidad JIFU de Angela: tipo (miembro o socio), interés (viajes, salud, educación, comunidad), estado (prospecto, en formación, activo, inactivo) y la fecha de su próximo seguimiento.",
     inputSchema: S({}),
     annotations: { readOnlyHint: true },
   },
   {
     name: "guardar_integrante_equipo",
     title: "Crear o actualizar integrante del equipo",
-    description: "Agrega una persona al equipo (sin id) o actualiza una existente (con id de ver_equipo). Solo cambia los campos enviados.",
+    description: "Agrega una persona a la comunidad JIFU de Angela (equipo) (sin id) o actualiza una existente (con id de ver_equipo). Solo cambia los campos enviados.",
     inputSchema: S({
       id: str("ID para actualizar; omítelo para crear"),
       nombre: str("Nombre"), telefono: str("WhatsApp con código de país"), correo: str("Correo"), ciudad: str("Ciudad"),

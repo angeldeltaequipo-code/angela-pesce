@@ -23,8 +23,8 @@ const MSG = {
   llamada: "Hola Angela 👋 Vi tu sitio web y quiero dar el primer paso. ¿Agendamos una llamada?",
   consulta: "Hola Angela 👋 Vi tu sitio web y tengo una consulta.",
   video: "Hola Angela 👋 Vi tu presentación en tu sitio web y me gustaría conversar contigo.",
-  viajes: "Hola Angela 👋 Vi en tu web la sección de viajes y quiero conocer el portal de viajes.",
-  equipo: "Hola Angela 👋 Vi en tu web que puedo sumarme a tu equipo y me gustaría saber más."
+  viajes: "Hola Angela 👋 Vi en tu web la sección de viajes y quiero conocer el portal de JIFU Viajes.",
+  equipo: "Hola Angela 👋 Vi en tu web que puedo sumarme a tu comunidad JIFU y me gustaría saber más."
 };
 const waLink = key => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(MSG[key] || MSG.general);
 /* every booking button becomes a direct WhatsApp link with its own message */

@@ -68,24 +68,24 @@ export default function TravelBoard({ accounts, commissions }: { accounts: Accou
   return (
     <>
       <div className="kpis">
-        <div className="kpi"><span>Cuentas disponibles</span><b>{cnt("disponible")}</b><small>de {acc.length} en total</small></div>
+        <div className="kpi"><span>Accesos disponibles</span><b>{cnt("disponible")}</b><small>de {acc.length} en total</small></div>
         <div className="kpi"><span>Entregadas</span><b>{cnt("vendida") + cnt("regalada")}</b><small>{cnt("vendida")} vendidas · {cnt("regalada")} regaladas</small></div>
-        <div className="kpi"><span>Venta de cuentas</span><b>{money(sold)}</b><small>total registrado</small></div>
-        <div className="kpi"><span>Comisiones</span><b>{money(comMoney)}</b><small>{comPts ? `+ ${comPts.toLocaleString("es-CL")} puntos` : "por viajes de tus cuentas"}</small></div>
+        <div className="kpi"><span>Venta de accesos</span><b>{money(sold)}</b><small>total registrado</small></div>
+        <div className="kpi"><span>Comisiones</span><b>{money(comMoney)}</b><small>{comPts ? `+ ${comPts.toLocaleString("es-CL")} puntos` : "por viajes y membresías"}</small></div>
       </div>
 
       {soon.length > 0 && <div className="callout warn"><p><b>{soon.length} {soon.length === 1 ? "cuenta vence" : "cuentas vencen"} en los próximos 30 días.</b> Buen momento para ofrecer la renovación: {soon.slice(0, 4).map((a) => a.holder_name).filter(Boolean).join(", ")}</p></div>}
 
       <div className="grid-2 wide-left">
         <section className="card-p">
-          <div className="card-h"><h2>Cuentas</h2>
+          <div className="card-h"><h2>Accesos al portal</h2>
             <div className="seg">{["todas", "disponible", "vendida", "regalada"].map((s) => <button key={s} className={filter === s ? "on" : ""} onClick={() => setFilter(s)}>{s[0].toUpperCase() + s.slice(1)}</button>)}</div>
           </div>
           {acc.length === 0 ? (
             <div className="empty-box">
-              <h3>Carga tus cuentas</h3>
-              <p className="muted">Crea las cuentas que te entrega el portal y luego asígnalas a cada persona.</p>
-              <div className="row-a"><input className="search" style={{ maxWidth: 120 }} inputMode="numeric" value={bulk} onChange={(e) => setBulk(e.target.value)} aria-label="Cantidad de cuentas" /><button className="btn" disabled={busy} onClick={addBulk}>Crear cuentas</button></div>
+              <h3>Carga tus accesos de JIFU Viajes</h3>
+              <p className="muted">Crea los accesos que te entrega JIFU y luego asígnalos a cada persona que quiere probar el portal.</p>
+              <div className="row-a"><input className="search" style={{ maxWidth: 120 }} inputMode="numeric" value={bulk} onChange={(e) => setBulk(e.target.value)} aria-label="Cantidad de cuentas" /><button className="btn" disabled={busy} onClick={addBulk}>Crear accesos</button></div>
             </div>
           ) : (
             <div className="table-wrap">
@@ -105,14 +105,14 @@ export default function TravelBoard({ accounts, commissions }: { accounts: Accou
               </table>
             </div>
           )}
-          {acc.length > 0 && <div className="row-a"><input className="search" style={{ maxWidth: 100 }} inputMode="numeric" value={bulk} onChange={(e) => setBulk(e.target.value)} aria-label="Cantidad" /><button className="out sm" disabled={busy} onClick={addBulk}>+ Agregar cuentas</button></div>}
+          {acc.length > 0 && <div className="row-a"><input className="search" style={{ maxWidth: 100 }} inputMode="numeric" value={bulk} onChange={(e) => setBulk(e.target.value)} aria-label="Cantidad" /><button className="out sm" disabled={busy} onClick={addBulk}>+ Agregar accesos</button></div>}
         </section>
 
         <section className="card-p">
           <h2>Comisiones</h2>
           <form className="form-g" onSubmit={addCom}>
             <label htmlFor="c-a">Monto<input id="c-a" inputMode="decimal" placeholder="Ej. 25" value={nc.amount} onChange={(e) => setNc({ ...nc, amount: e.target.value })} /></label>
-            <label htmlFor="c-k">Tipo<select id="c-k" value={nc.kind} onChange={(e) => setNc({ ...nc, kind: e.target.value })}><option value="dinero">Dinero (USD)</option><option value="puntos">Puntos</option></select></label>
+            <label htmlFor="c-k">Tipo<select id="c-k" value={nc.kind} onChange={(e) => setNc({ ...nc, kind: e.target.value })}><option value="dinero">Dinero (USD)</option><option value="puntos">Créditos de viaje / puntos</option></select></label>
             <label htmlFor="c-t">Quién viajó<input id="c-t" value={nc.traveler} onChange={(e) => setNc({ ...nc, traveler: e.target.value })} placeholder="Opcional" /></label>
             <label htmlFor="c-d">Fecha<input id="c-d" type="date" value={nc.received_at} onChange={(e) => setNc({ ...nc, received_at: e.target.value })} /></label>
             <div className="full"><button className="btn" disabled={busy}>Registrar comisión</button></div>
@@ -126,7 +126,7 @@ export default function TravelBoard({ accounts, commissions }: { accounts: Accou
 
       {edit && (
         <div className="drawer-bg" onClick={(e) => e.target === e.currentTarget && setEdit(null)}>
-          <div className="drawer" role="dialog" aria-label="Cuenta de viajes">
+          <div className="drawer" role="dialog" aria-label="Acceso a JIFU Viajes">
             <div className="card-h"><h2>Cuenta #{acc.findIndex((a) => a.id === edit.id) + 1}</h2><button className="x" onClick={() => setEdit(null)} aria-label="Cerrar">×</button></div>
             <div className="form-g">
               <label htmlFor="t-st" className="full">Estado<select id="t-st" value={edit.status} onChange={(e) => setEdit({ ...edit, status: e.target.value })}><option value="disponible">Disponible</option><option value="vendida">Vendida</option><option value="regalada">Regalada</option></select></label>
@@ -136,7 +136,7 @@ export default function TravelBoard({ accounts, commissions }: { accounts: Accou
               {edit.status !== "disponible" && <label htmlFor="t-ac">Activada el<input id="t-ac" type="date" value={edit.activated_at ?? today()} onChange={(e) => setEdit({ ...edit, activated_at: e.target.value, expires_at: plusYear(e.target.value) })} /></label>}
               <label htmlFor="t-no" className="full">Notas<textarea id="t-no" rows={3} value={edit.notes ?? ""} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} /></label>
             </div>
-            <p className="muted small">La cuenta dura 12 meses desde su activación; el vencimiento se calcula solo.</p>
+            <p className="muted small">Por defecto el acceso dura 12 meses desde su activación; puedes cambiar la fecha de vencimiento si tu acceso dura otro plazo (por ejemplo, 4 semanas).</p>
             {err && <p className="err">{err}</p>}
             <div className="row2"><button className="out" onClick={() => setEdit(null)}>Cancelar</button><button className="btn" disabled={busy} onClick={saveAcc}>{busy ? "Guardando…" : "Guardar"}</button></div>
           </div>

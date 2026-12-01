@@ -7,7 +7,8 @@ export default async function Equipo() {
   return (
     <div className="dash">
       <div className="dash-head">
-        <div><h1>Equipo</h1><p className="muted">Las personas que se suman a tu equipo, su avance y tus próximos seguimientos.</p></div>
+        <div><h1>Comunidad JIFU</h1><p className="muted">Miembros que disfrutan los beneficios y socios que comparten JIFU contigo: qué les interesa, su avance y tus próximos seguimientos.</p></div>
+        <a className="out sm" href="https://shop.jifu.com/angelapesce" target="_blank" rel="noopener">Abrir mi tienda JIFU ↗</a>
       </div>
       <TeamBoard initial={(data ?? []) as Member[]} />
     </div>
