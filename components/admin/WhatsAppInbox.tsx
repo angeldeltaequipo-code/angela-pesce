@@ -3,8 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-export type Contact = { wa_id: string; name: string | null; client_id: string | null; last_message_at: string | null; last_inbound_at: string | null; last_preview: string | null; unread: number };
-type Msg = { id: string; wa_message_id: string | null; direction: string; via: string; body: string | null; status: string | null; created_at: string };
+export type Contact = { wa_id: string; name: string | null; client_id: string | null; last_message_at: string | null; last_inbound_at: string | null; last_preview: string | null; unread: number; bot_state: string | null; bot_paused: boolean; path: string | null };
+type Msg = { id: string; wa_message_id: string | null; direction: string; via: string; body: string | null; status: string | null; created_at: string; media_url: string | null };
+const STATE: Record<string, string> = { menu: "Bot: en el menú", ruta: "Bot: le envió la agenda", humano: "Te espera a ti" };
 
 const tz = "America/Santiago";
 const hhmm = (d: string) => new Date(d).toLocaleTimeString("es-CL", { timeZone: tz, hour: "2-digit", minute: "2-digit" });
@@ -22,6 +23,7 @@ export default function WhatsAppInbox({ initial }: { initial: Contact[] }) {
   const [sel, setSel] = useState<string | null>(initial[0]?.wa_id ?? null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
+  const [onlyWaiting, setOnlyWaiting] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -52,7 +54,14 @@ export default function WhatsAppInbox({ initial }: { initial: Contact[] }) {
 
   const cur = contacts.find((c) => c.wa_id === sel);
   const windowOpen = cur?.last_inbound_at ? Date.now() - +new Date(cur.last_inbound_at) < 24 * 3600 * 1000 : false;
-  const shown = contacts.filter((c) => !q || (c.name ?? "").toLowerCase().includes(q.toLowerCase()) || c.wa_id.includes(q.replace(/\D/g, "") || "~"));
+  const shown = contacts.filter((c) => (!onlyWaiting || (c.bot_state === "humano" && c.unread > 0)) && (!q || (c.name ?? "").toLowerCase().includes(q.toLowerCase()) || c.wa_id.includes(q.replace(/\D/g, "") || "~")));
+
+  const toggleBot = async (c: Contact) => {
+    const takeOver = !(c.bot_paused || c.bot_state === "humano");
+    const patch = takeOver ? { bot_paused: true } : { bot_paused: false, bot_state: c.path ? "ruta" : null };
+    setContacts((l) => l.map((x) => (x.wa_id === c.wa_id ? { ...x, ...patch } : x)));
+    await sb.from("wa_contacts").update(patch).eq("wa_id", c.wa_id);
+  };
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -79,12 +88,13 @@ export default function WhatsAppInbox({ initial }: { initial: Contact[] }) {
     <div className="wa">
       <aside className="wa-list">
         <input className="search" placeholder="Buscar chat…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar chat" />
+        <div className="seg"><button className={!onlyWaiting ? "on" : ""} onClick={() => setOnlyWaiting(false)}>Todos</button><button className={onlyWaiting ? "on" : ""} onClick={() => setOnlyWaiting(true)}>Te esperan <small>{contacts.filter((c) => c.bot_state === "humano" && c.unread > 0).length}</small></button></div>
         <ul>
           {shown.map((c) => (
             <li key={c.wa_id}>
               <button className={c.wa_id === sel ? "on" : ""} onClick={() => setSel(c.wa_id)}>
                 <span className="av">{(c.name || "#").slice(0, 1).toUpperCase()}</span>
-                <span className="wa-meta"><b>{c.name || fmtPhone(c.wa_id)}</b><small>{c.last_preview}</small></span>
+                <span className="wa-meta"><b>{c.name || fmtPhone(c.wa_id)}</b><small>{c.bot_state === "humano" && c.unread > 0 ? "⏳ Te espera · " : c.bot_paused ? "" : c.bot_state ? "🤖 " : ""}{c.last_preview}</small></span>
                 <span className="wa-side"><small>{when(c.last_message_at)}</small>{c.unread > 0 && <i>{c.unread}</i>}</span>
               </button>
             </li>
@@ -97,6 +107,8 @@ export default function WhatsAppInbox({ initial }: { initial: Contact[] }) {
             <header className="wa-h">
               <div><b>{cur.name || fmtPhone(cur.wa_id)}</b><small className="muted">{fmtPhone(cur.wa_id)}</small></div>
               <div className="row-a">
+                <span className={`pill ${cur.bot_state === "humano" || cur.bot_paused ? "s-en-conversación" : "s-nuevo"}`}>{cur.bot_paused ? "Bot pausado" : STATE[cur.bot_state ?? ""] ?? "Bot listo"}</span>
+                <button className="out sm" onClick={() => toggleBot(cur)}>{cur.bot_paused || cur.bot_state === "humano" ? "Devolver al bot" : "Lo atiendo yo"}</button>
                 {cur.client_id && <Link className="out sm" href="/admin/clientes">Ver en Clientes</Link>}
                 <a className="out sm" href={`https://wa.me/${cur.wa_id}`} target="_blank" rel="noopener">Abrir en WhatsApp</a>
               </div>
@@ -104,8 +116,8 @@ export default function WhatsAppInbox({ initial }: { initial: Contact[] }) {
             <div className="wa-msgs">
               {msgs.map((m) => (
                 <div key={m.id} className={`bub ${m.direction === "out" ? "out" : "in"}`}>
-                  <p>{m.body}</p>
-                  <small>{hhmm(m.created_at)}{m.direction === "out" && <> · {m.via === "app" ? "desde el teléfono" : "desde el panel"} {m.status ? ticks[m.status] ?? "" : ""}</>}</small>
+                  {m.media_url && /audio/.test(m.body ?? "") ? <audio controls preload="none" src={m.media_url} /> : <p>{m.body}</p>}
+                  <small>{hhmm(m.created_at)}{m.direction === "out" && <> · {m.via === "app" ? "desde el teléfono" : m.via === "bot" ? "🤖 automático" : "desde el panel"} {m.status ? ticks[m.status] ?? "" : ""}</>}</small>
                 </div>
               ))}
               <div ref={end} />

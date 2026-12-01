@@ -1,7 +1,7 @@
 /* 360dialog (WhatsApp Cloud API) helpers */
 export const D360 = "https://waba-v2.360dialog.io";
 
-type Row = { kind: "msg"; id: string; wa_id: string; name?: string; direction: "in" | "out"; via: string; type: string; body: string; ts: string } | { kind: "status"; id: string; status: string };
+export type Row = { kind: "msg"; id: string; wa_id: string; name?: string; direction: "in" | "out"; via: string; type: string; body: string; ts: string; reply_id?: string; media_url?: string } | { kind: "status"; id: string; status: string };
 
 function textOf(m: Record<string, any>): string {
   switch (m.type) {
@@ -28,7 +28,7 @@ export function normalize(payload: any): Row[] {
       const v = ch?.value ?? {};
       const names = new Map<string, string>((v.contacts ?? []).map((c: any) => [String(c.wa_id), c.profile?.name ?? ""]));
       for (const m of v.messages ?? []) {
-        rows.push({ kind: "msg", id: m.id, wa_id: String(m.from), name: names.get(String(m.from)), direction: "in", via: "api", type: m.type, body: textOf(m), ts: new Date(Number(m.timestamp) * 1000).toISOString() });
+        rows.push({ kind: "msg", id: m.id, wa_id: String(m.from), name: names.get(String(m.from)), direction: "in", via: "api", type: m.type, body: textOf(m), ts: new Date(Number(m.timestamp) * 1000).toISOString(), reply_id: m.interactive?.list_reply?.id ?? m.interactive?.button_reply?.id ?? m.button?.payload });
       }
       for (const m of v.message_echoes ?? []) {
         rows.push({ kind: "msg", id: m.id, wa_id: String(m.to), direction: "out", via: "app", type: m.type, body: textOf(m), ts: new Date(Number(m.timestamp) * 1000).toISOString() });

@@ -30,6 +30,6 @@ export async function POST(req: Request) {
   const id = j?.messages?.[0]?.id ?? null;
   const now = new Date().toISOString();
   await sb.from("wa_messages").insert({ wa_message_id: id, wa_id: wa, direction: "out", via: "panel", type: "text", body, status: "sent", created_at: now });
-  await sb.from("wa_contacts").update({ last_message_at: now, last_preview: body.slice(0, 140), unread: 0 }).eq("wa_id", wa);
+  await sb.from("wa_contacts").update({ last_message_at: now, last_preview: body.slice(0, 140), unread: 0, bot_state: "humano" }).eq("wa_id", wa);
   return NextResponse.json({ ok: true, id });
 }

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { supabasePublic } from "@/lib/supabase/server";
+import { after } from "next/server";
 import { normalize } from "@/lib/whatsapp";
+import { runBot } from "@/lib/funnel";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +15,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ secret:
     const { error } = await supabasePublic()!.rpc("wa_ingest", { p_secret: secret, p_rows: rows });
     if (error?.message.includes("forbidden")) return new NextResponse(null, { status: 403 });
     if (error) console.error("wa_ingest:", error.message);
+    else after(() => runBot(secret, rows).catch((e) => console.error("bot:", e)));
   }
   return NextResponse.json({ ok: true });
 }
