@@ -2,7 +2,17 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { SUPABASE_URL, SUPABASE_KEY, ADMIN_EMAILS } from "@/lib/supabase/env";
 
+const CANONICAL = "www.angelapesce.com";
+
 export async function middleware(req: NextRequest) {
+  // The production vercel.app address always goes to the real domain (login cookies and Google only work there)
+  if (req.nextUrl.hostname === "angela-pesce.vercel.app") {
+    const u = req.nextUrl.clone();
+    u.protocol = "https:"; u.host = CANONICAL; u.port = "";
+    return NextResponse.redirect(u, 308);
+  }
+  if (!req.nextUrl.pathname.startsWith("/admin")) return NextResponse.next();
+
   let res = NextResponse.next({ request: req });
   const url = SUPABASE_URL, key = SUPABASE_KEY;
 
@@ -32,4 +42,4 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/((?!_next/static|_next/image|api/|img/|favicon|.*\\.(?:js|css|png|jpg|jpeg|svg|webp|ico|txt|xml)$).*)"] };
