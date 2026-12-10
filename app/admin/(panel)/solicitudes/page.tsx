@@ -7,7 +7,7 @@ export default async function Solicitudes() {
   return (
     <div className="dash">
       <div className="dash-head">
-        <div><h1>Cambios y mejoras</h1><p className="muted">Pide cambios para tu sitio o tu panel. Llegan a Angel y aquí ves en qué va cada uno. También puedes pedirlos desde tu Claude.</p></div>
+        <div><h1>Cambios y mejoras</h1><p className="muted">Los textos, las preguntas frecuentes y las secciones los cambias tú misma en Mi web (o con tu Claude). Aquí pide a Angel lo demás: fotos, diseño, secciones o funciones nuevas y arreglos.</p></div>
       </div>
       <RequestsBoard initial={(data ?? []) as Req[]} />
     </div>

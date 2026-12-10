@@ -4,16 +4,20 @@ import Script from "next/script";
 import Link from "next/link";
 import { site } from "@/lib/config";
 import { getPublishedPosts, fmtDate } from "@/lib/posts";
+import { getSiteContent, applyContent, hiddenCss } from "@/lib/content";
 
 const read = (f: string) => fs.readFileSync(path.join(process.cwd(), "content", f), "utf8");
 
 export default async function Landing({ light = false }: { light?: boolean }) {
-  const posts = (await getPublishedPosts(3)) ?? [];
+  const [posts, content] = await Promise.all([getPublishedPosts(3).then((p) => p ?? []), getSiteContent().catch(() => null)]);
+  const html = (f: string) => (content ? applyContent(read(f), content) : read(f));
+  const css = content ? hiddenCss(content) : "";
   const cfg = JSON.stringify({ whatsapp: site.whatsapp, calendar: site.calendar }).replace(/</g, "\\u003c");
   return (
     <div className={light ? "light-theme" : undefined}>
       <script dangerouslySetInnerHTML={{ __html: `window.__ANGELA_CONFIG=${cfg}` }} />
-      <div dangerouslySetInnerHTML={{ __html: read("landing-top.html") }} />
+      {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
+      <div dangerouslySetInnerHTML={{ __html: html("landing-top.html") }} />
       {posts.length > 0 && (
         <section className="band" id="blog">
           <div className="wrap">
@@ -42,7 +46,7 @@ export default async function Landing({ light = false }: { light?: boolean }) {
           </div>
         </section>
       )}
-      <div dangerouslySetInnerHTML={{ __html: read("landing-bottom.html") }} />
+      <div dangerouslySetInnerHTML={{ __html: html("landing-bottom.html") }} />
       <Script src="/landing.js" strategy="afterInteractive" />
     </div>
   );

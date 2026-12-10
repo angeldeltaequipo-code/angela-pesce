@@ -12,6 +12,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false }, { status: 401 });
   const { slug } = await req.json().catch(() => ({ slug: "" }));
   revalidatePath("/");
+  revalidatePath("/claro");
   revalidatePath("/blog");
   if (typeof slug === "string" && slug) revalidatePath(`/blog/${slug}`);
   return NextResponse.json({ ok: true });

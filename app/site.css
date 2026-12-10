@@ -376,3 +376,19 @@ button:disabled{opacity:.6;cursor:default}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .chip-q{font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid rgba(231,195,160,.3);background:rgba(231,195,160,.08);color:var(--ink);cursor:pointer}
 .chip-q:hover{background:rgba(231,195,160,.18)}
+
+/* ===== mi web ===== */
+.web-tip p{margin:0 0 6px}
+.web-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.web-secs{display:grid;gap:12px}
+.web-sec.off{opacity:.6}
+.web-sec-h{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;flex:1}
+.web-sec-h h2{margin:0;font-size:20px}
+.web-fields{display:grid;gap:14px;margin-top:14px}
+.web-f{display:grid;gap:6px}
+.web-f input,.web-f textarea,.faq-ed input,.faq-ed textarea{font:15px/1.5 Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:rgba(8,4,8,.6);color:var(--ink);width:100%;resize:vertical}
+.web-f.ch input,.web-f.ch textarea{border-color:rgba(231,195,160,.6)}
+.faq-ed{display:grid;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--hair,rgba(231,195,160,.16))}
+.web-hist{position:sticky;top:16px}
+.web-hist h2{margin:0 0 4px}
+@media(max-width:1000px){.web-g{grid-template-columns:minmax(0,1fr)}.web-hist{position:static}}

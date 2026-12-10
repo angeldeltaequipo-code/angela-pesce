@@ -55,7 +55,7 @@ export default function RequestsBoard({ initial }: { initial: Req[] }) {
           <div className="full"><button className="btn" disabled={busy}>{busy ? "Enviando…" : "Enviar solicitud"}</button></div>
         </form>
         {msg && <p className={msg.t === "err" ? "err" : "okmsg"}>{msg.m}</p>}
-        <p className="muted small">Tip: con tu Claude conectado puedes decirle «pídele a Angel que cambie…» y la solicitud llega aquí sola.</p>
+        <p className="muted small">Tip: para cambiar un texto no necesitas pedirlo: hazlo en <a href="/admin/web">Mi web</a> o dile a tu Claude «cambia el texto de…».</p>
       </section>
     </div>
   );

@@ -3,6 +3,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_URL, SUPABASE_KEY } from "@/lib/supabase/env";
 import { fetchCalendar, isMeeting, type CalEvent } from "@/lib/ics";
+import { revalidatePath } from "next/cache";
+import { defaultBlocks, defaultFaq, parseContent, checkContent, SECTIONS, HIDEABLE, type SiteContent } from "@/lib/content";
 
 type Json = Record<string, unknown>;
 const sb = () => createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
@@ -143,7 +145,7 @@ export const TOOLS = [
   {
     name: "solicitar_cambio_sitio",
     title: "Pedir un cambio o mejora del sitio",
-    description: "Envía a Angel (quien administra el sitio y el panel) una solicitud de cambio, arreglo o mejora para angelapesce.com o el panel. Úsalo cuando Angela pida modificar textos, fotos, secciones, diseño, precios o funciones. Describe el cambio con detalle: dónde, qué hay hoy y qué debe quedar. No modifica el sitio directamente.",
+    description: "Envía a Angel (quien administra el sitio) una solicitud para lo que Angela NO puede cambiar sola: fotos, diseño, colores, secciones nuevas, botones o funciones nuevas del sitio o del panel, y arreglos. Los textos, las preguntas frecuentes, ocultar secciones y publicar artículos los haces tú directamente con ver_mi_web, editar_textos_web, editar_preguntas_frecuentes, ocultar_secciones y publicar_articulo: no los pidas a Angel. Describe el cambio con detalle: dónde, qué hay hoy y qué debe quedar.",
     inputSchema: S({
       titulo: str("Resumen corto del cambio, ej. 'Cambiar foto de portada'"),
       descripcion: str("Detalle completo: sección o página, qué hay hoy, qué debe quedar, textos exactos si los hay"),
@@ -157,6 +159,58 @@ export const TOOLS = [
     description: "Lista las solicitudes de cambios del sitio que Angela ha enviado, con su estado (nueva, en revisión, en progreso, hecha, descartada) y la respuesta de Angel.",
     inputSchema: S({}),
     annotations: { readOnlyHint: true },
+  },
+  {
+    name: "ver_mi_web",
+    title: "Ver los textos de la web",
+    description: "Muestra los textos editables de angelapesce.com por sección (cada uno con su clave), las preguntas frecuentes, las secciones ocultas y los últimos cambios. Úsalo SIEMPRE antes de editar para encontrar la clave correcta del texto que Angela quiere cambiar.",
+    inputSchema: S({ seccion: str("Opcional: solo esta sección (" + Object.keys(SECTIONS).join(", ") + ")") }),
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "editar_textos_web",
+    title: "Cambiar textos de la web",
+    description: "Cambia uno o varios textos de angelapesce.com y los publica al instante (se ve en la web en menos de un minuto). Usa las claves de ver_mi_web. Solo texto plano, sin HTML. Para volver al texto original de un elemento, envía texto vacío. Reglas: nunca prometer ganancias, ingresos, rentabilidades ni resultados sin riesgo; tono profesional y cercano, tuteando, español de Chile. Antes de cambiar, muéstrale a Angela cómo quedará y confirma con ella.",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["cambios"],
+      properties: {
+        cambios: { type: "array", minItems: 1, items: { type: "object", additionalProperties: false, required: ["clave", "texto"], properties: { clave: str("Clave del texto, ej. hero.2"), texto: str("Texto nuevo; vacío = volver al original") } } },
+        nota: str("Qué cambió y por qué (queda en el historial)"),
+      },
+    },
+  },
+  {
+    name: "editar_preguntas_frecuentes",
+    title: "Editar preguntas frecuentes",
+    description: "Reemplaza la lista COMPLETA de preguntas frecuentes de la web y la publica al instante. Llama antes a ver_mi_web para partir de la lista actual y no borrar preguntas sin querer. El orden de la lista es el orden en la web. Mismas reglas de contenido que editar_textos_web.",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["preguntas"],
+      properties: {
+        preguntas: { type: "array", minItems: 1, maxItems: 20, items: { type: "object", additionalProperties: false, required: ["pregunta", "respuesta"], properties: { pregunta: str("Pregunta"), respuesta: str("Respuesta") } } },
+        nota: str("Qué cambió (queda en el historial)"),
+      },
+    },
+  },
+  {
+    name: "ocultar_secciones",
+    title: "Ocultar o mostrar secciones",
+    description: "Define qué secciones de la web quedan ocultas (también se quita su enlace del menú). Envía la lista completa de secciones a ocultar; lista vacía = mostrar todas. Se pueden ocultar: " + HIDEABLE.join(", ") + ".",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["ocultar"],
+      properties: { ocultar: { type: "array", items: { type: "string", enum: HIDEABLE } }, nota: str("Motivo (queda en el historial)") },
+    },
+  },
+  {
+    name: "deshacer_cambio_web",
+    title: "Deshacer el último cambio de la web",
+    description: "Revierte el último cambio de textos, preguntas frecuentes o secciones (vuelve a la versión anterior, o al original si no hay más). Úsalo si Angela no quedó conforme.",
+    inputSchema: S({}),
+  },
+  {
+    name: "publicar_articulo",
+    title: "Publicar o despublicar un artículo",
+    description: "Publica en el blog un artículo (o lo vuelve a borrador). Usa el id de listar_articulos. Antes de publicar, confirma con Angela que revisó el texto.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["id", "publicar"], properties: { id: str("ID del artículo"), publicar: { type: "boolean", description: "true = publicar, false = volver a borrador" } } },
   },
 ];
 
@@ -289,6 +343,61 @@ async function call(name: string, a: Json, token: string): Promise<string> {
       const r = await rpc<Json[]>("mcp_list_requests", { p_token: token });
       return JSON.stringify(r, null, 2);
     }
+    case "ver_mi_web": {
+      const r = await rpc<{ content: string | null; versiones: Json[] }>("mcp_get_site_content", { p_token: token });
+      const content = parseContent(r.content);
+      const blocks = defaultBlocks().filter((b) => !a.seccion || b.section === a.seccion);
+      const secciones: Record<string, { nombre: string; oculta: boolean; textos: { clave: string; texto: string; editado: boolean }[] }> = {};
+      for (const b of blocks) {
+        const sec = (secciones[b.section] ??= { nombre: SECTIONS[b.section] ?? b.section, oculta: content.hidden.includes(b.section), textos: [] });
+        const t = content.texts[b.key];
+        sec.textos.push({ clave: b.key, texto: t ?? b.text, editado: t !== undefined });
+      }
+      return JSON.stringify({
+        secciones,
+        preguntas_frecuentes: (content.faq ?? defaultFaq()).map((f) => ({ pregunta: f.q, respuesta: f.a })),
+        secciones_ocultas: content.hidden, se_pueden_ocultar: HIDEABLE,
+        ultimos_cambios: r.versiones,
+        nota: "Lo que no aparece aquí (fotos, diseño, secciones nuevas, el aviso de riesgo del pie de página) se pide a Angel con solicitar_cambio_sitio.",
+      }, null, 2);
+    }
+    case "editar_textos_web":
+    case "editar_preguntas_frecuentes":
+    case "ocultar_secciones": {
+      const cur = parseContent((await rpc<{ content: string | null }>("mcp_get_site_content", { p_token: token })).content);
+      const next: SiteContent = { texts: { ...cur.texts }, faq: cur.faq, hidden: [...cur.hidden] };
+      if (name === "editar_textos_web") {
+        const valid = new Map(defaultBlocks().map((b) => [b.key, b]));
+        const cambios = (a.cambios as { clave: string; texto: string }[]) ?? [];
+        const bad = cambios.filter((c) => !valid.has(c.clave)).map((c) => c.clave);
+        if (bad.length) throw new Error(`Estas claves no existen: ${bad.join(", ")}. Revisa las claves con ver_mi_web.`);
+        for (const c of cambios) {
+          const t = String(c.texto ?? "").replace(/<[^>]*>/g, "").trim();
+          if (!t || t === valid.get(c.clave)!.text) delete next.texts[c.clave];
+          else next.texts[c.clave] = t;
+        }
+      } else if (name === "editar_preguntas_frecuentes") {
+        next.faq = ((a.preguntas as { pregunta: string; respuesta: string }[]) ?? []).map((p) => ({ q: String(p.pregunta).replace(/<[^>]*>/g, "").trim(), a: String(p.respuesta).replace(/<[^>]*>/g, "").trim() })).filter((f) => f.q && f.a);
+        if (!next.faq.length) throw new Error("La lista de preguntas quedó vacía.");
+      } else {
+        next.hidden = ((a.ocultar as string[]) ?? []).filter((h) => HIDEABLE.includes(h));
+      }
+      const problem = checkContent(next);
+      if (problem) throw new Error(problem);
+      await rpc("mcp_set_site_content", { p_token: token, p_content: JSON.stringify(next), p_note: (a.nota as string) ?? name.replace(/_/g, " ") });
+      revalidatePath("/"); revalidatePath("/claro");
+      return JSON.stringify({ ok: true, publicado: true, ver: "https://www.angelapesce.com", nota: "Cambio publicado; se ve en la web en menos de un minuto. Si no le gusta, usa deshacer_cambio_web." }, null, 2);
+    }
+    case "deshacer_cambio_web": {
+      const r = await rpc<string>("mcp_undo_site_content", { p_token: token });
+      revalidatePath("/"); revalidatePath("/claro");
+      return JSON.stringify({ ok: true, ahora: r === "original" ? "La web volvió a sus textos originales." : "La web volvió a la versión anterior." });
+    }
+    case "publicar_articulo": {
+      const r = await rpc<Json>("mcp_publish_post", { p_token: token, p_id: a.id, p_publish: a.publicar });
+      revalidatePath("/"); revalidatePath("/blog"); revalidatePath(`/blog/${r.slug}`);
+      return JSON.stringify({ ...r, url: r.publicado ? `https://www.angelapesce.com/blog/${r.slug}` : undefined }, null, 2);
+    }
     default:
       throw new Error(`Herramienta desconocida: ${name}`);
   }
@@ -296,7 +405,9 @@ async function call(name: string, a: Json, token: string): Promise<string> {
 
 const INSTRUCTIONS =
   "Eres el asistente del panel de Angela Pesce, trader y asesora de inversiones en Chile. Responde en español de Chile, tono profesional y cercano. " +
-  "Usa ver_agenda o resumen_panel antes de marcar reuniones. Para informes usa 'informe'. Los artículos se guardan como borrador; nunca prometas rentabilidades. Si Angela quiere cambiar algo del sitio web o del panel, usa solicitar_cambio_sitio con una descripción detallada.";
+  "Usa ver_agenda o resumen_panel antes de marcar reuniones. Para informes usa 'informe'. Nunca prometas rentabilidades, ingresos ni resultados. " +
+  "Angela es autónoma con su web: los textos, las preguntas frecuentes y qué secciones se muestran los cambias tú directamente (ver_mi_web → editar_textos_web / editar_preguntas_frecuentes / ocultar_secciones), y puedes publicar artículos del blog (publicar_articulo). Muéstrale el texto final y confírmalo con ella antes de publicar; si no le gusta, deshacer_cambio_web. " +
+  "Solo usa solicitar_cambio_sitio para lo que no puedes hacer tú: fotos, diseño, secciones o funciones nuevas y arreglos.";
 
 type Rpc = { jsonrpc: "2.0"; id?: string | number | null; method: string; params?: Json };
 
@@ -309,7 +420,7 @@ async function handleOne(msg: Rpc, token: string): Promise<Json | null> {
       return reply({
         protocolVersion: (msg.params?.protocolVersion as string) || "2025-06-18",
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "angela-pesce-panel", title: "Panel de Angela Pesce", version: "1.0.0" },
+        serverInfo: { name: "angela-pesce-panel", title: "Panel de Angela Pesce", version: "1.1.0" },
         instructions: INSTRUCTIONS,
       });
     case "ping":

@@ -28,8 +28,14 @@ Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, stor
 - Embudo de WhatsApp: `lib/funnel.ts` (bot con audios de Angela: bienvenida → menú → ruta con audio + botón de agenda → paso a Angela → seguimiento). Config en `settings.wa_funnel` (JSON), editor en `app/admin/(panel)/embudo`, audios en el bucket público `audios`. El webhook llama `runBot` con `after()`; el seguimiento corre cada hora por pg_cron → `/api/whatsapp/cron/<secreto>`. El bot se detiene en un chat cuando Angela responde (desde el teléfono o el panel) o cuando la persona escribe algo propio. Esquema: `supabase/embudo.sql`.
 - Marketing: página `app/admin/(panel)/marketing`, tabla `track_events` (`supabase/marketing.sql`). El ID del Pixel de Meta se guarda en `settings.meta_pixel_id` y se inyecta en `app/layout.tsx`; `components/Tracker.tsx` envía un Lead por cada clic a WhatsApp (`/api/track`). La API de conversiones se activa con la variable de entorno `META_CAPI_TOKEN` en Vercel (opcional: `META_TEST_EVENT_CODE`).
 
+## Autonomía de Angela (Mi web)
+- Angela cambia sola textos, preguntas frecuentes y secciones visibles: panel `/admin/web` (`components/admin/WebEditor.tsx`) o su Claude (herramientas MCP `ver_mi_web`, `editar_textos_web`, `editar_preguntas_frecuentes`, `ocultar_secciones`, `deshacer_cambio_web`, `publicar_articulo`).
+- Cómo funciona: cada elemento con `data-e="seccion.n"` en `content/*.html` es editable; las preguntas van entre `<!--FAQ_START-->` y `<!--FAQ_END-->`. Los cambios viven en `settings.site_content` (JSON `{texts, faq, hidden}`) con historial en `site_content_history`; `lib/content.ts` los aplica al renderizar.
+- Si cambias el HTML de la landing, conserva las claves `data-e` existentes (si una desaparece, su texto editado deja de aplicarse). Para un elemento nuevo editable, agrega `data-e` con una clave nueva; el contenido debe ser texto sin etiquetas internas.
+- Guardarraíl en `lib/content-check.ts`: bloquea promesas de ganancias o resultados. El aviso de riesgo del pie no es editable.
+
 ## Reglas
 - No prometer rentabilidades ni resultados. Mantener el aviso de riesgo en el footer y en los artículos.
 - No inventar testimonios, certificaciones ni cifras sobre Angela.
 - Correr `npm run build` antes de hacer push: `main` se despliega solo en Vercel.
-- Los cambios de base de datos van en `supabase/*.sql` (orden: schema, panel, marketing, grants, negocio, solicitudes, whatsapp, embudo, jifu). Este proyecto NO otorga permisos de API automáticamente: toda tabla nueva necesita su `grant` en `supabase/grants.sql`. Deben poder ejecutarse más de una vez (`if not exists`, `drop policy if exists`).
+- Los cambios de base de datos van en `supabase/*.sql` (orden: schema, panel, marketing, grants, negocio, solicitudes, whatsapp, embudo, jifu, autonomia). Este proyecto NO otorga permisos de API automáticamente: toda tabla nueva necesita su `grant` en `supabase/grants.sql`. Deben poder ejecutarse más de una vez (`if not exists`, `drop policy if exists`).
