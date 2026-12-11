@@ -21,6 +21,8 @@ export const readTemplate = (f: string) => fs.readFileSync(path.join(process.cwd
 
 const decode = (s: string) => s.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/* *texto* → cursiva destacada (otra tipografía) */
+const rich = (s: string) => esc(s).replace(/\*([^*\n]{1,120})\*/g, "<em class=\"hl\">$1</em>");
 const ELEM = /<(\w+)\b[^>]*\bdata-e="([^"]+)"[^>]*>([^<]*)<\/\1>/g;
 
 export function defaultBlocks(): Block[] {
@@ -58,10 +60,10 @@ export async function getSiteContent(): Promise<SiteContent> {
 export function applyContent(html: string, c: SiteContent) {
   let out = html.replace(ELEM, (all, tag: string, key: string) => {
     const t = c.texts[key];
-    return typeof t === "string" && t.trim() ? all.replace(/>[^<]*<\/\w+>$/, `>${esc(t.trim())}</${tag}>`) : all;
+    return typeof t === "string" && t.trim() ? all.replace(/>[^<]*<\/\w+>$/, `>${rich(t.trim())}</${tag}>`) : all;
   });
   if (c.faq && out.includes("<!--FAQ_START-->")) {
-    const items = c.faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n        ");
+    const items = c.faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${rich(f.q)}</summary><p>${rich(f.a)}</p></details>`).join("\n        ");
     out = out.replace(/<!--FAQ_START-->[\s\S]*?<!--FAQ_END-->/, `<!--FAQ_START-->\n        ${items}\n<!--FAQ_END-->`);
   }
   return out;

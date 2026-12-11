@@ -170,7 +170,7 @@ export const TOOLS = [
   {
     name: "editar_textos_web",
     title: "Cambiar textos de la web",
-    description: "Cambia uno o varios textos de angelapesce.com y los publica al instante (se ve en la web en menos de un minuto). Usa las claves de ver_mi_web. Solo texto plano, sin HTML. Para volver al texto original de un elemento, envía texto vacío. Reglas: nunca prometer ganancias, ingresos, rentabilidades ni resultados sin riesgo; tono profesional y cercano, tuteando, español de Chile. Antes de cambiar, muéstrale a Angela cómo quedará y confirma con ella.",
+    description: "Cambia uno o varios textos de angelapesce.com y los publica al instante (se ve en la web en menos de un minuto). Usa las claves de ver_mi_web. Solo texto plano, sin HTML; para destacar palabras en cursiva con otra tipografía enciérralas entre asteriscos (*así*). Para volver al texto original de un elemento, envía texto vacío. Reglas: nunca prometer ganancias, ingresos, rentabilidades ni resultados sin riesgo; tono profesional y cercano, tuteando, español de Chile. Antes de cambiar, muéstrale a Angela cómo quedará y confirma con ella.",
     inputSchema: {
       type: "object", additionalProperties: false, required: ["cambios"],
       properties: {

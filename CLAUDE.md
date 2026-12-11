@@ -31,7 +31,7 @@ Next.js 15 (App Router, TypeScript) + Supabase (Postgres, login con Google, stor
 ## Autonomía de Angela (Mi web)
 - Angela cambia sola textos, preguntas frecuentes y secciones visibles: panel `/admin/web` (`components/admin/WebEditor.tsx`) o su Claude (herramientas MCP `ver_mi_web`, `editar_textos_web`, `editar_preguntas_frecuentes`, `ocultar_secciones`, `deshacer_cambio_web`, `publicar_articulo`).
 - Cómo funciona: cada elemento con `data-e="seccion.n"` en `content/*.html` es editable; las preguntas van entre `<!--FAQ_START-->` y `<!--FAQ_END-->`. Los cambios viven en `settings.site_content` (JSON `{texts, faq, hidden}`) con historial en `site_content_history`; `lib/content.ts` los aplica al renderizar.
-- Si cambias el HTML de la landing, conserva las claves `data-e` existentes (si una desaparece, su texto editado deja de aplicarse). Para un elemento nuevo editable, agrega `data-e` con una clave nueva; el contenido debe ser texto sin etiquetas internas.
+- Si cambias el HTML de la landing, conserva las claves `data-e` existentes (si una desaparece, su texto editado deja de aplicarse). Para un elemento nuevo editable, agrega `data-e` con una clave nueva; el contenido debe ser texto sin etiquetas internas. En los textos editados, `*palabras*` se muestra como cursiva destacada (`em.hl`).
 - Guardarraíl en `lib/content-check.ts`: bloquea promesas de ganancias o resultados. El aviso de riesgo del pie no es editable.
 
 ## Reglas

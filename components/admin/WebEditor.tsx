@@ -58,7 +58,7 @@ export default function WebEditor({ blocks, defaultFaq, initial, sections, hidea
   return (
     <>
       <section className="card-p web-tip">
-        <p><b>Cómo funciona:</b> abre una sección, cambia el texto y presiona <b>Publicar cambios</b>. Si borras un texto, vuelve al original. Puedes deshacer desde el historial. Para fotos, diseño o secciones nuevas usa <a href="/admin/solicitudes">Cambios y mejoras</a>.</p>
+        <p><b>Cómo funciona:</b> abre una sección, cambia el texto y presiona <b>Publicar cambios</b>. Si borras un texto, vuelve al original. Para destacar palabras en cursiva y con otra tipografía, enciérralas entre asteriscos: <i>Aprende {"*sin hacerlo sola*"}</i>. Puedes deshacer desde el historial. Para fotos, diseño o secciones nuevas usa <a href="/admin/solicitudes">Cambios y mejoras</a>.</p>
         <p className="muted small">Por seguridad la web no permite prometer ganancias, ingresos ni resultados sin riesgo, y el aviso de riesgo del pie de página no se puede quitar.</p>
       </section>
 

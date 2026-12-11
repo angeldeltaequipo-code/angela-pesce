@@ -306,3 +306,7 @@ footer{border-top-color:var(--hair)}
 .light-theme .pass::before,.light-theme .pass::after{background:#fff}
 @media(max-width:960px){.trips-g{grid-template-columns:minmax(0,1fr)}.team-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pass{transform:none}}
 @media(max-width:600px){.team-g,.trip-list{grid-template-columns:minmax(0,1fr)}.pass-route b{font-size:34px}}
+
+/* Texto destacado que Angela marca con *asteriscos* en Mi web */
+em.hl{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--gold,#e7c3a0)}
+.light-theme em.hl{color:#b07a52}
